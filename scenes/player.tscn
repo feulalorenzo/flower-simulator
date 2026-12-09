@@ -4,6 +4,82 @@
 [ext_resource type="Script" uid="uid://dlxm7ldqm541q" path="res://scripts/camera_3d.gd" id="2_g2els"]
 [ext_resource type="Script" path="res://scripts/flower_sway.gd" id="3_sway"]
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rain"]
+emission_shape_offset = Vector3(0, 7, 0)
+emission_shape = 3
+emission_box_extents = Vector3(14, 0.5, 14)
+direction = Vector3(0.12, -1, -0.09)
+spread = 2.0
+initial_velocity_min = 9.0
+initial_velocity_max = 11.5
+gravity = Vector3(0, -2, 0)
+scale_min = 0.7
+scale_max = 1.2
+
+[sub_resource type="Gradient" id="Gradient_rain"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rain"]
+gradient = SubResource("Gradient_rain")
+width = 8
+height = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rain"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.7, 0.74, 0.8, 0.26)
+albedo_texture = SubResource("GradientTexture2D_rain")
+billboard_mode = 2
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_rain"]
+material = SubResource("StandardMaterial3D_rain")
+size = Vector2(0.012, 0.45)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_snow"]
+emission_shape_offset = Vector3(0, 6, 0)
+emission_shape = 3
+emission_box_extents = Vector3(12, 0.5, 12)
+direction = Vector3(0.1, -1, -0.08)
+spread = 12.0
+initial_velocity_min = 0.7
+initial_velocity_max = 1.1
+gravity = Vector3(0, -0.1, 0)
+scale_min = 0.5
+scale_max = 1.25
+turbulence_enabled = true
+turbulence_noise_strength = 0.8
+turbulence_noise_scale = 4.0
+turbulence_influence_min = 0.02
+turbulence_influence_max = 0.06
+
+[sub_resource type="Gradient" id="Gradient_snow"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_snow"]
+gradient = SubResource("Gradient_snow")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_snow"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = SubResource("GradientTexture2D_snow")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_snow"]
+material = SubResource("StandardMaterial3D_snow")
+size = Vector2(0.055, 0.055)
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4nx64"]
 radius = 0.1
 height = 0.9399414
@@ -25,3 +101,29 @@ current = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=598485013]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4705398, 0)
 shape = SubResource("CapsuleShape3D_4nx64")
+
+[node name="Pioggia" type="GPUParticles3D" parent="." unique_id=1403958271]
+top_level = true
+cast_shadow = 0
+emitting = false
+amount = 5000
+amount_ratio = 0.0
+lifetime = 1.0
+randomness = 0.3
+fixed_fps = 0
+visibility_aabb = AABB(-16, -6, -16, 32, 16, 32)
+process_material = SubResource("ParticleProcessMaterial_rain")
+draw_pass_1 = SubResource("QuadMesh_rain")
+
+[node name="Neve" type="GPUParticles3D" parent="." unique_id=1720583164]
+top_level = true
+cast_shadow = 0
+emitting = false
+amount = 5000
+amount_ratio = 0.0
+lifetime = 9.0
+randomness = 0.4
+fixed_fps = 0
+visibility_aabb = AABB(-16, -6, -16, 32, 16, 32)
+process_material = SubResource("ParticleProcessMaterial_snow")
+draw_pass_1 = SubResource("QuadMesh_snow")

@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_pausa"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pannello"]
+content_margin_left = 40.0
+content_margin_top = 28.0
+content_margin_right = 40.0
+content_margin_bottom = 32.0
+bg_color = Color(0.08, 0.09, 0.08, 0.78)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottone"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 1, 1, 0.08)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottone_hover"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 1, 1, 0.2)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.93, 0.91, 0.86, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="Theme" id="Theme_pausa"]
+default_font_size = 24
+Button/colors/font_color = Color(0.93, 0.91, 0.86, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/styles/normal = SubResource("StyleBoxFlat_bottone")
+Button/styles/hover = SubResource("StyleBoxFlat_bottone_hover")
+Button/styles/pressed = SubResource("StyleBoxFlat_bottone_hover")
+Button/styles/focus = SubResource("StyleBoxFlat_bottone_hover")
+Label/colors/font_color = Color(0.93, 0.91, 0.86, 1)
+
+[node name="MenuPausa" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+script = ExtResource("1_pausa")
+
+[node name="Sfondo" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4)
+
+[node name="Centro" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_pausa")
+
+[node name="Pannello" type="PanelContainer" parent="Centro"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pannello")
+
+[node name="Voci" type="VBoxContainer" parent="Centro/Pannello"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Titolo" type="Label" parent="Centro/Pannello/Voci"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Spazio" type="Control" parent="Centro/Pannello/Voci"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="Riprendi" type="Button" parent="Centro/Pannello/Voci"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Resume"
+
+[node name="Esci" type="Button" parent="Centro/Pannello/Voci"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quit"

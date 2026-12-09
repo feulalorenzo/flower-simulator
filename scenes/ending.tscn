@@ -1,0 +1,325 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ending.gd" id="1_fine"]
+[ext_resource type="ArrayMesh" path="res://assets/rocks/RockA_mesh.res" id="2_roccia"]
+[ext_resource type="Texture2D" path="res://assets/terrain/rock023_alb_ht.png" id="3_alb"]
+[ext_resource type="Texture2D" path="res://assets/terrain/rock023_nrm_rgh.png" id="4_nrm"]
+[ext_resource type="Shader" path="res://shaders/fire_particle.gdshader" id="5_fuoco"]
+[ext_resource type="AudioStream" path="res://assets/sounds/asteroid.mp3" id="6_impatto"]
+
+[sub_resource type="Gradient" id="Gradient_sprite"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sprite"]
+gradient = SubResource("Gradient_sprite")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roccia"]
+albedo_color = Color(0.22, 0.18, 0.16, 1)
+albedo_texture = ExtResource("3_alb")
+roughness = 0.95
+emission_enabled = true
+emission = Color(1, 0.38, 0.08, 1)
+emission_energy_multiplier = 2.5
+emission_texture = ExtResource("3_alb")
+normal_enabled = true
+normal_texture = ExtResource("4_nrm")
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fuoco"]
+render_priority = 0
+shader = ExtResource("5_fuoco")
+shader_parameter/sprite = SubResource("GradientTexture2D_sprite")
+shader_parameter/energy = 2.6
+shader_parameter/soft_distance = 2.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_fuoco"]
+material = SubResource("ShaderMaterial_fuoco")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_scia"]
+render_priority = 0
+shader = ExtResource("5_fuoco")
+shader_parameter/sprite = SubResource("GradientTexture2D_sprite")
+shader_parameter/energy = 1.4
+shader_parameter/soft_distance = 2.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_scia"]
+material = SubResource("ShaderMaterial_scia")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fumo"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_sprite")
+roughness = 1.0
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+proximity_fade_enabled = true
+proximity_fade_distance = 3.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_fumo"]
+material = SubResource("StandardMaterial3D_fumo")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_detriti"]
+albedo_color = Color(0.12, 0.1, 0.09, 1)
+emission_enabled = true
+emission = Color(1, 0.35, 0.05, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_detriti"]
+material = SubResource("StandardMaterial3D_detriti")
+size = Vector3(0.35, 0.3, 0.4)
+
+[sub_resource type="Gradient" id="Gradient_scia_fuoco"]
+offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
+colors = PackedColorArray(1, 0.8, 0.45, 1, 1, 0.5, 0.12, 1, 0.8, 0.2, 0.03, 0.6, 0.3, 0.05, 0.01, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_scia_fuoco"]
+gradient = SubResource("Gradient_scia_fuoco")
+
+[sub_resource type="Curve" id="Curve_scia_fuoco"]
+_data = [Vector2(0, 1), 0.0, -0.8, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_scia_fuoco"]
+curve = SubResource("Curve_scia_fuoco")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_scia_fuoco"]
+emission_shape = 1
+emission_sphere_radius = 1.4
+angle_min = -180.0
+angle_max = 180.0
+spread = 180.0
+initial_velocity_min = 0.5
+initial_velocity_max = 3.0
+gravity = Vector3(0, 0, 0)
+scale_min = 3.5
+scale_max = 6.5
+scale_curve = SubResource("CurveTexture_scia_fuoco")
+color_ramp = SubResource("GradientTexture1D_scia_fuoco")
+
+[sub_resource type="Gradient" id="Gradient_scia_fumo"]
+offsets = PackedFloat32Array(0, 0.15, 1)
+colors = PackedColorArray(0.25, 0.2, 0.18, 0, 0.3, 0.27, 0.25, 0.55, 0.45, 0.44, 0.43, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_scia_fumo"]
+gradient = SubResource("Gradient_scia_fumo")
+
+[sub_resource type="Curve" id="Curve_cresce"]
+_data = [Vector2(0, 0.35), 0.0, 1.2, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_cresce"]
+curve = SubResource("Curve_cresce")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_scia_fumo"]
+emission_shape = 1
+emission_sphere_radius = 1.5
+angle_min = -180.0
+angle_max = 180.0
+spread = 180.0
+initial_velocity_min = 0.5
+initial_velocity_max = 2.0
+gravity = Vector3(0, 0.3, 0)
+damping_min = 0.3
+damping_max = 0.6
+scale_min = 5.0
+scale_max = 9.0
+scale_curve = SubResource("CurveTexture_cresce")
+color_ramp = SubResource("GradientTexture1D_scia_fumo")
+
+[sub_resource type="Gradient" id="Gradient_fiammata"]
+offsets = PackedFloat32Array(0, 0.12, 0.45, 1)
+colors = PackedColorArray(1, 1, 0.92, 1, 1, 0.72, 0.3, 1, 0.85, 0.25, 0.05, 0.7, 0.2, 0.04, 0.01, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fiammata"]
+gradient = SubResource("Gradient_fiammata")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fiammata"]
+emission_shape = 1
+emission_sphere_radius = 3.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 85.0
+initial_velocity_min = 8.0
+initial_velocity_max = 32.0
+gravity = Vector3(0, 2, 0)
+damping_min = 6.0
+damping_max = 12.0
+scale_min = 6.0
+scale_max = 14.0
+scale_curve = SubResource("CurveTexture_cresce")
+color_ramp = SubResource("GradientTexture1D_fiammata")
+
+[sub_resource type="Gradient" id="Gradient_polvere"]
+offsets = PackedFloat32Array(0, 0.08, 0.6, 1)
+colors = PackedColorArray(0.2, 0.15, 0.12, 0, 0.32, 0.27, 0.23, 0.85, 0.45, 0.42, 0.38, 0.6, 0.55, 0.53, 0.5, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_polvere"]
+gradient = SubResource("Gradient_polvere")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_polvere"]
+emission_shape = 1
+emission_sphere_radius = 4.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 80.0
+initial_velocity_min = 4.0
+initial_velocity_max = 22.0
+gravity = Vector3(0, 0.4, 0)
+damping_min = 2.0
+damping_max = 4.0
+scale_min = 10.0
+scale_max = 22.0
+scale_curve = SubResource("CurveTexture_cresce")
+color_ramp = SubResource("GradientTexture1D_polvere")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_detriti"]
+emission_shape = 1
+emission_sphere_radius = 2.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 55.0
+initial_velocity_min = 15.0
+initial_velocity_max = 38.0
+angular_velocity_min = -360.0
+angular_velocity_max = 360.0
+gravity = Vector3(0, -9.8, 0)
+scale_min = 0.5
+scale_max = 2.2
+
+[node name="Finale" type="Node3D"]
+script = ExtResource("1_fine")
+
+[node name="Meteora" type="Node3D" parent="."]
+top_level = true
+visible = false
+
+[node name="Roccia" type="MeshInstance3D" parent="Meteora"]
+cast_shadow = 0
+mesh = ExtResource("2_roccia")
+surface_material_override/0 = SubResource("StandardMaterial3D_roccia")
+
+[node name="Luce" type="OmniLight3D" parent="Meteora"]
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 0.0
+omni_range = 160.0
+omni_attenuation = 1.4
+
+[node name="Fuoco" type="GPUParticles3D" parent="Meteora"]
+cast_shadow = 0
+emitting = false
+amount = 700
+lifetime = 2.2
+fixed_fps = 0
+visibility_aabb = AABB(-250, -250, -250, 500, 500, 500)
+process_material = SubResource("ParticleProcessMaterial_scia_fuoco")
+draw_pass_1 = SubResource("QuadMesh_scia")
+
+[node name="Fumo" type="GPUParticles3D" parent="Meteora"]
+cast_shadow = 0
+emitting = false
+amount = 500
+lifetime = 5.0
+fixed_fps = 0
+visibility_aabb = AABB(-450, -450, -450, 900, 900, 900)
+process_material = SubResource("ParticleProcessMaterial_scia_fumo")
+draw_pass_1 = SubResource("QuadMesh_fumo")
+
+[node name="Esplosione" type="Node3D" parent="."]
+top_level = true
+
+[node name="Fiammata" type="GPUParticles3D" parent="Esplosione"]
+cast_shadow = 0
+emitting = false
+amount = 260
+lifetime = 3.0
+one_shot = true
+explosiveness = 0.95
+fixed_fps = 0
+visibility_aabb = AABB(-100, -20, -100, 200, 140, 200)
+process_material = SubResource("ParticleProcessMaterial_fiammata")
+draw_pass_1 = SubResource("QuadMesh_fuoco")
+
+[node name="Polvere" type="GPUParticles3D" parent="Esplosione"]
+cast_shadow = 0
+emitting = false
+amount = 180
+lifetime = 12.0
+one_shot = true
+explosiveness = 0.85
+fixed_fps = 0
+visibility_aabb = AABB(-150, -20, -150, 300, 200, 300)
+process_material = SubResource("ParticleProcessMaterial_polvere")
+draw_pass_1 = SubResource("QuadMesh_fumo")
+
+[node name="Detriti" type="GPUParticles3D" parent="Esplosione"]
+emitting = false
+amount = 140
+lifetime = 4.0
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+visibility_aabb = AABB(-150, -40, -150, 300, 200, 300)
+process_material = SubResource("ParticleProcessMaterial_detriti")
+draw_pass_1 = SubResource("BoxMesh_detriti")
+
+[node name="Lampo" type="OmniLight3D" parent="Esplosione"]
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 0.0
+omni_range = 300.0
+omni_attenuation = 1.2
+
+[node name="SuonoMeteora" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+
+[node name="SuonoEsplosione" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_impatto")
+bus = &"SFX"
+
+[node name="Schermo" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Lampo" type="ColorRect" parent="Schermo"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.98, 0.94, 1)
+
+[node name="Nero" type="ColorRect" parent="Schermo"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Fine" type="Label" parent="Schermo"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.93, 0.91, 0.86, 1)
+theme_override_font_sizes/font_size = 72
+text = "The End"
+horizontal_alignment = 1
+vertical_alignment = 1

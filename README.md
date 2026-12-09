@@ -8,7 +8,8 @@ I mean, you're a flower, what else could you do?
 ## Gameplay
 
 - **Mouse**: rotate the view around the flower.
-- **Esc**: release / recapture the mouse cursor.
+- **W**: change the weather (clear → cloudy → rain → snow), with a gradual transition.
+- **Esc**: pause menu (Resume / Quit). The world, the weather and the play-time count stop while paused.
 
 That's it. You just stay rooted in an alpine meadow and enjoy the view.
 
@@ -19,7 +20,10 @@ That's it. You just stay rooted in an alpine meadow and enjoy the view.
 - **Shrubs and rocks** scattered across the meadow and the hills to add depth.
 - **Custom sky shader**: approximate Rayleigh/Mie atmospheric scattering, a sun disk, and an animated cloud layer lit by the sun. The sun direction follows the scene's directional light.
 - **Semi-realistic lighting**: AgX tonemapping, soft PSSM shadows, SSAO, aerial-perspective fog, light volumetric fog, glow and depth of field.
+- **Dynamic weather**: during the session the weather drifts between clear, cloudy, rain and snow with slow crossfades of clouds, sky color, fog, sunlight and wind. Rain and snow are GPU particles that follow the camera; rain leaves the grass and ground wet and darker, and snow slowly settles on the meadow before melting away.
+- **Ambient sound**: wind that rises and falls with the gusts, rain, and the odd distant thunderclap with a lightning flash during heavy rain. When it snows, everything sounds muffled.
 - **Small details**: the flower gently sways in the wind and pollen particles drift through the air.
+- **An ending, eventually**: the game keeps track of how long you have been a flower (real play time, added up across sessions and saved between them). Stay rooted long enough, a full day of play, and something will happen. Once you have seen it, the count starts over from zero.
 
 ## Download and play
 
@@ -67,11 +71,11 @@ Universal build (Intel and Apple Silicon). Requires macOS 11 Big Sur or later on
 ## Project structure
 
 ```
-assets/        3D models and textures (flower, grass, rocks, terrain textures)
+assets/        3D models, textures and sounds (flower, grass, rocks, terrain, ambience)
 materials/     Environment, sky, grass, rock and water materials (.tres)
-scenes/        world.tscn (main scene), player.tscn (the flower), pollen.tscn
-scripts/       Camera controller and flower sway
-shaders/       grass.gdshader, sky.gdshader
+scenes/        world.tscn (main scene), player.tscn (the flower), pollen.tscn, ending.tscn
+scripts/       Camera controller, flower sway, weather system and ending
+shaders/       grass.gdshader, sky.gdshader, fire_particle.gdshader
 terrain_data/  Terrain3D region data (heightmap, textures, instances)
 addons/        Terrain3D plugin
 ```
@@ -85,6 +89,8 @@ Most visual settings can be changed from the Godot inspector:
 - `materials/grass_material.tres`: grass colors, wind strength and gusts
 - `materials/camera_attributes.tres`: depth of field
 - The `Sole` node in `world.tscn`: sun direction, color and shadows
+- Audio buses (`default_bus_layout.tres`): `Ambience` for rain and wind (with the low-pass filter used for snow), `SFX` for thunder and other effects
+- The `Meteo` node in `world.tscn` (`scripts/weather.gd`): starting weather, how long each weather lasts, transition and snow build-up times. The per-weather values (cloud cover, fog, sun, wind) are in the `STATE_PARAMS` table at the top of the script; the clear weather uses the values of the materials and of the scene
 
 If performance is low, try lowering the shadow quality or disabling volumetric fog in `environment.tres`.
 

@@ -7,6 +7,13 @@
 [ext_resource type="Environment" path="res://materials/environment.tres" id="4_w7kh3"]
 [ext_resource type="CameraAttributesPractical" path="res://materials/camera_attributes.tres" id="5_e3hyu"]
 [ext_resource type="PackedScene" path="res://scenes/pollen.tscn" id="7_q5onr"]
+[ext_resource type="Script" path="res://scripts/weather.gd" id="8_meteo"]
+[ext_resource type="PackedScene" path="res://scenes/ending.tscn" id="9_finale"]
+[ext_resource type="Script" path="res://scripts/ambient_loop.gd" id="10_loop"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="14_pausa"]
+[ext_resource type="AudioStream" uid="uid://d27iecp0mnb8c" path="res://assets/sounds/rain.mp3" id="11_pioggia"]
+[ext_resource type="AudioStream" uid="uid://ckrwq105d5o2w" path="res://assets/sounds/wind.mp3" id="12_vento"]
+[ext_resource type="AudioStream" uid="uid://bs226roenfit1" path="res://assets/sounds/thunder.mp3" id="13_tuono"]
 
 [sub_resource type="Curve" id="Curve_yrb83"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.15, 1), 0.0, 0.0, 0, 0, Vector2(0.85, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -106,3 +113,39 @@ randomness = 0.6
 visibility_aabb = AABB(-10, -3, -10, 20, 8, 20)
 process_material = SubResource("ParticleProcessMaterial_kucah")
 draw_pass_1 = SubResource("QuadMesh_17hs8")
+
+[node name="Meteo" type="Node" parent="." unique_id=1288371950 node_paths=PackedStringArray("sun", "terrain", "rain", "snow", "pollen", "flower", "rain_sound", "wind_sound", "thunder_sound")]
+script = ExtResource("8_meteo")
+environment = ExtResource("4_w7kh3")
+sun = NodePath("../Sole")
+terrain = NodePath("../Terrain3D")
+rain = NodePath("../Player/Pioggia")
+snow = NodePath("../Player/Neve")
+pollen = NodePath("../Polline")
+flower = NodePath("../Player/QS1565-W02-1-1_2")
+rain_sound = NodePath("SuonoPioggia")
+wind_sound = NodePath("SuonoVento")
+thunder_sound = NodePath("Tuono")
+
+[node name="SuonoPioggia" type="Node" parent="Meteo" unique_id=1873301246]
+script = ExtResource("10_loop")
+stream = ExtResource("11_pioggia")
+max_volume_db = -3.0
+
+[node name="SuonoVento" type="Node" parent="Meteo" unique_id=1196824005]
+script = ExtResource("10_loop")
+stream = ExtResource("12_vento")
+crossfade_time = 4.0
+max_volume_db = -6.0
+
+[node name="Tuono" type="AudioStreamPlayer" parent="Meteo" unique_id=1559310688]
+stream = ExtResource("13_tuono")
+volume_db = -2.0
+bus = &"SFX"
+
+[node name="Finale" parent="." unique_id=1530927746 node_paths=PackedStringArray("terrain", "flower", "camera_arm") instance=ExtResource("9_finale")]
+terrain = NodePath("../Terrain3D")
+flower = NodePath("../Player/QS1565-W02-1-1_2")
+camera_arm = NodePath("../Player/SpringArm3D")
+
+[node name="MenuPausa" parent="." unique_id=1611058219 instance=ExtResource("14_pausa")]

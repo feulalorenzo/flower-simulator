@@ -35,6 +35,13 @@ uniform float cloud_opacity : hint_range(0.0, 1.0) = 0.92;
 uniform float cloud_silver_lining : hint_range(0.0, 4.0) = 1.4;
 group_uniforms;
 
+// Pilotati da scripts/weather.gd: cielo coperto (nuvoloso / pioggia / neve)
+group_uniforms weather;
+uniform float overcast : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 overcast_color : source_color = vec3(0.6, 0.63, 0.68);
+uniform float lightning : hint_range(0.0, 1.0) = 0.0;   // lampo durante i temporali
+group_uniforms;
+
 
 vec3 sun_direction() {
 	// LIGHT0_DIRECTION punta verso il sole
@@ -85,6 +92,11 @@ void sky() {
 	float horizon_mask;
 	vec3 col = atmosphere(dir, sun, horizon_mask);
 
+	// cielo coperto: il blu si spegne verso un grigio diffuso, più chiaro all'orizzonte
+	float sun_vis = 1.0 - overcast;
+	vec3 grey = overcast_color * (0.45 + 0.55 * max(sun.y, 0.0)) * mix(0.85, 1.12, horizon_mask);
+	col = mix(col, grey, overcast * 0.9);
+
 	// suolo sotto l'orizzonte (di solito coperto dal terreno)
 	float below = smoothstep(0.0, -0.06, dir.y);
 	col = mix(col, ground_color * (0.4 + 0.6 * max(sun.y, 0.0)), below);
@@ -95,7 +107,7 @@ void sky() {
 	if (!AT_CUBEMAP_PASS && sun_angle < sun_disk_size) {
 		float r = sun_angle / sun_disk_size;
 		float limb = pow(max(1.0 - r * r, 0.0), 0.35);
-		col += sun_color * sun_disk_intensity * limb * (1.0 - below);
+		col += sun_color * sun_disk_intensity * limb * (1.0 - below) * sun_vis * sun_vis;
 	}
 
 	// nuvole: proiezione su un piano alto, sfumate verso l'orizzonte
@@ -114,11 +126,11 @@ void sky() {
 		float occl = smoothstep(1.0 - cloud_coverage, 1.0 - cloud_coverage + cloud_softness * 2.5, n2);
 		float light = clamp(1.0 - occl * 0.75 + (1.0 - density) * 0.3, 0.0, 1.0);
 
-		vec3 c_lit = cloud_light_color * sun_color * (1.2 + 0.6 * max(sun.y, 0.0));
-		vec3 c_dark = cloud_shadow_color * (0.55 + 0.45 * max(sun.y, 0.0));
+		vec3 c_lit = cloud_light_color * sun_color * (1.2 + 0.6 * max(sun.y, 0.0)) * (1.0 - overcast * 0.45);
+		vec3 c_dark = cloud_shadow_color * (0.55 + 0.45 * max(sun.y, 0.0)) * (1.0 - overcast * 0.3);
 		vec3 ccol = mix(c_dark, c_lit, light);
 		// bordi luminosi controluce
-		float silver = pow(max(cos_t, 0.0), 12.0) * (1.0 - density) * cloud_silver_lining;
+		float silver = pow(max(cos_t, 0.0), 12.0) * (1.0 - density) * cloud_silver_lining * sun_vis;
 		ccol += sun_color * silver * 2.0;
 		// prospettiva aerea sulle nuvole lontane
 		float far = smoothstep(0.35, 0.0, dir.y);
@@ -126,6 +138,9 @@ void sky() {
 		float fade = smoothstep(0.0, 0.08, dir.y);
 		col = mix(col, ccol, density * cloud_opacity * fade);
 	}
+
+	// lampo: illumina tutto il cielo, di più in alto dove stanno le nuvole
+	col += vec3(0.82, 0.86, 1.0) * lightning * (1.2 + 1.8 * clamp(dir.y, 0.0, 1.0));
 
 	COLOR = col * exposure;
 }
