@@ -4,3 +4,6 @@
 
 # Backup locale
 /_backup_prima_del_world_building/
+
+# Build esportate (pubblicale come GitHub Release)
+/builds/

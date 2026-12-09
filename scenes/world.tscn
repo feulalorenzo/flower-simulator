@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bofetgl80viko"]
 
 [ext_resource type="Terrain3DMaterial" path="res://assets/terrain/terrain_material.tres" id="1_i7141"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_nnsk1"]
