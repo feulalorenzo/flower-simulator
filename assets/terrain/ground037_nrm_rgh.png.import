@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddsj0p7v276e3"
 path.bptc="res://.godot/imported/ground037_nrm_rgh.png-8e8c06a6ee1f3ef5798a523810662f94.bptc.ctex"
+path.astc="res://.godot/imported/ground037_nrm_rgh.png-8e8c06a6ee1f3ef5798a523810662f94.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/terrain/ground037_nrm_rgh.png"
-dest_files=["res://.godot/imported/ground037_nrm_rgh.png-8e8c06a6ee1f3ef5798a523810662f94.bptc.ctex"]
+dest_files=["res://.godot/imported/ground037_nrm_rgh.png-8e8c06a6ee1f3ef5798a523810662f94.bptc.ctex", "res://.godot/imported/ground037_nrm_rgh.png-8e8c06a6ee1f3ef5798a523810662f94.astc.ctex"]
 
 [params]
 

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5yr8nluouehu"
 path.s3tc="res://.godot/imported/QS1565-W02-1-1_2_QS1565-W02-2-1.jpg-61c833fa659c8e104e77c8848ce19d29.s3tc.ctex"
+path.etc2="res://.godot/imported/QS1565-W02-1-1_2_QS1565-W02-2-1.jpg-61c833fa659c8e104e77c8848ce19d29.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/source/QS1565-W02-1-1_2_QS1565-W02-2-1.jpg"
-dest_files=["res://.godot/imported/QS1565-W02-1-1_2_QS1565-W02-2-1.jpg-61c833fa659c8e104e77c8848ce19d29.s3tc.ctex"]
+dest_files=["res://.godot/imported/QS1565-W02-1-1_2_QS1565-W02-2-1.jpg-61c833fa659c8e104e77c8848ce19d29.s3tc.ctex", "res://.godot/imported/QS1565-W02-1-1_2_QS1565-W02-2-1.jpg-61c833fa659c8e104e77c8848ce19d29.etc2.ctex"]
 
 [params]
 

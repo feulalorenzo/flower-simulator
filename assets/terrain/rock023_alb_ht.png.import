@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxqfrx3be5gsa"
 path.bptc="res://.godot/imported/rock023_alb_ht.png-57d8a26bc04533c9a0367b37d413667f.bptc.ctex"
+path.astc="res://.godot/imported/rock023_alb_ht.png-57d8a26bc04533c9a0367b37d413667f.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/terrain/rock023_alb_ht.png"
-dest_files=["res://.godot/imported/rock023_alb_ht.png-57d8a26bc04533c9a0367b37d413667f.bptc.ctex"]
+dest_files=["res://.godot/imported/rock023_alb_ht.png-57d8a26bc04533c9a0367b37d413667f.bptc.ctex", "res://.godot/imported/rock023_alb_ht.png-57d8a26bc04533c9a0367b37d413667f.astc.ctex"]
 
 [params]
 
