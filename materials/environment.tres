@@ -1,0 +1,46 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Material" path="res://materials/sky_material.tres" id="1_hcj3r"]
+
+[sub_resource type="Sky" id="Sky_6nule"]
+sky_material = ExtResource("1_hcj3r")
+process_mode = 2
+radiance_size = 2
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_6nule")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.05
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 0.8
+ssao_intensity = 1.6
+ssao_power = 1.4
+ssao_detail = 0.6
+ssao_light_affect = 0.15
+glow_enabled = true
+glow_intensity = 0.35
+glow_strength = 0.9
+glow_bloom = 0.04
+glow_blend_mode = 2
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.64, 0.73, 0.86, 1)
+fog_sun_scatter = 0.25
+fog_density = 0.0011
+fog_aerial_perspective = 0.75
+fog_sky_affect = 0.0
+fog_height = 20.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0025
+volumetric_fog_albedo = Color(0.92, 0.94, 0.97, 1)
+volumetric_fog_anisotropy = 0.6
+volumetric_fog_length = 96.0
+volumetric_fog_ambient_inject = 0.2
+volumetric_fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.08

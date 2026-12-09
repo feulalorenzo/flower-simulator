@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/grass.gdshader" id="1_ru4v5"]
+[ext_resource type="Texture2D" path="res://assets/grass_02_0.png" id="2_l2udq"]
+[ext_resource type="Texture2D" path="res://materials/wind_noise.tres" id="3_hajfj"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ru4v5")
+shader_parameter/albedo_texture = ExtResource("2_l2udq")
+shader_parameter/alpha_scissor = 0.4
+shader_parameter/tint_base = Color(0.22, 0.29, 0.14, 1)
+shader_parameter/tint_tip = Color(0.52, 0.58, 0.32, 1)
+shader_parameter/tint_dry = Color(0.55, 0.52, 0.3, 1)
+shader_parameter/dry_amount = 0.3
+shader_parameter/color_variation = null
+shader_parameter/brightness = 1.8
+shader_parameter/clump_height = 0.4614628
+shader_parameter/base_ao = null
+shader_parameter/roughness = null
+shader_parameter/specular_amount = null
+shader_parameter/backlight_color = null
+shader_parameter/normal_roundness = 0.75
+shader_parameter/wind_direction = null
+shader_parameter/wind_strength = 0.03
+shader_parameter/wind_speed = null
+shader_parameter/gust_strength = 0.05
+shader_parameter/gust_scale = null
+shader_parameter/gust_speed = null
+shader_parameter/gust_noise = ExtResource("3_hajfj")

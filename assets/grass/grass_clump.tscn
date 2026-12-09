@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/grass/grass_clump_mesh.res" id="1_12y0a"]
+
+[node name="grass_clump" type="MeshInstance3D" unique_id=1283083501]
+mesh = ExtResource("1_12y0a")

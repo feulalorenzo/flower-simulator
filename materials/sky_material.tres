@@ -1,0 +1,52 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="1_xfiyu"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_x56xo"]
+noise_type = 3
+seed = 77
+frequency = 0.012
+fractal_octaves = 4
+fractal_gain = 0.55
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wqjkk"]
+noise = SubResource("FastNoiseLite_x56xo")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_emlye"]
+noise_type = 3
+seed = 21
+frequency = 0.0045
+fractal_gain = 0.55
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lhvyb"]
+width = 1024
+height = 1024
+noise = SubResource("FastNoiseLite_emlye")
+seamless = true
+
+[resource]
+shader = ExtResource("1_xfiyu")
+shader_parameter/rayleigh_color = null
+shader_parameter/rayleigh_strength = null
+shader_parameter/mie_color = null
+shader_parameter/mie_strength = null
+shader_parameter/mie_eccentricity = null
+shader_parameter/horizon_color = null
+shader_parameter/horizon_softness = null
+shader_parameter/ground_color = null
+shader_parameter/exposure = null
+shader_parameter/sun_color = null
+shader_parameter/sun_disk_size = null
+shader_parameter/sun_disk_intensity = null
+shader_parameter/cloud_noise = SubResource("NoiseTexture2D_lhvyb")
+shader_parameter/cloud_detail = SubResource("NoiseTexture2D_wqjkk")
+shader_parameter/cloud_coverage = null
+shader_parameter/cloud_softness = null
+shader_parameter/cloud_scale = null
+shader_parameter/cloud_detail_scale = null
+shader_parameter/cloud_wind = null
+shader_parameter/cloud_light_color = null
+shader_parameter/cloud_shadow_color = null
+shader_parameter/cloud_opacity = null
+shader_parameter/cloud_silver_lining = null

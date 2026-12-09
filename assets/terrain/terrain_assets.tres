@@ -1,0 +1,83 @@
+[gd_resource type="Terrain3DAssets" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/grass/grass_clump.tscn" id="1_bug8o"]
+[ext_resource type="PackedScene" path="res://assets/rocks/RockA_instance.tscn" id="2_ngamp"]
+[ext_resource type="PackedScene" path="res://assets/rocks/RockB_instance.tscn" id="3_rpnug"]
+[ext_resource type="PackedScene" path="res://assets/rocks/RockC_instance.tscn" id="4_em031"]
+[ext_resource type="Material" path="res://materials/bush_material.tres" id="5_fsyde"]
+[ext_resource type="Texture2D" path="res://assets/terrain/ground037_alb_ht.png" id="6_36afv"]
+[ext_resource type="Texture2D" path="res://assets/terrain/ground037_nrm_rgh.png" id="7_c3nuk"]
+[ext_resource type="Texture2D" path="res://assets/terrain/rock023_alb_ht.png" id="8_hmlop"]
+[ext_resource type="Texture2D" path="res://assets/terrain/rock023_nrm_rgh.png" id="9_nwrw4"]
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_co4xh"]
+name = "Erba"
+scene_file = ExtResource("1_bug8o")
+height_offset = -0.03
+density = 2.0
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 200.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_xck55"]
+name = "RockA"
+id = 1
+scene_file = ExtResource("2_ngamp")
+density = 0.05
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 1500.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_p62nt"]
+name = "RockB"
+id = 2
+scene_file = ExtResource("3_rpnug")
+density = 0.05
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 1500.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_nuy7w"]
+name = "RockC"
+id = 3
+scene_file = ExtResource("4_em031")
+density = 0.05
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 1500.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_t4hte"]
+name = "Cespugli"
+id = 4
+scene_file = ExtResource("1_bug8o")
+height_offset = -0.1
+density = 10.0
+material_override = ExtResource("5_fsyde")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 1500.0
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_4q5k2"]
+name = "Prato"
+albedo_color = Color(0.74, 0.88, 0.6, 1)
+albedo_texture = ExtResource("6_36afv")
+normal_texture = ExtResource("7_c3nuk")
+ao_strength = 0.6
+uv_scale = 0.32
+detiling_rotation = 0.35
+detiling_shift = 0.25
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_5x401"]
+name = "Roccia"
+id = 1
+albedo_color = Color(0.47, 0.45, 0.42, 1)
+albedo_texture = ExtResource("8_hmlop")
+normal_texture = ExtResource("9_nwrw4")
+ao_strength = 0.8
+uv_scale = 0.06
+detiling_rotation = 0.2
+detiling_shift = 0.2
+
+[resource]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_co4xh"), SubResource("Terrain3DMeshAsset_xck55"), SubResource("Terrain3DMeshAsset_p62nt"), SubResource("Terrain3DMeshAsset_nuy7w"), SubResource("Terrain3DMeshAsset_t4hte")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_4q5k2"), SubResource("Terrain3DTextureAsset_5x401")])

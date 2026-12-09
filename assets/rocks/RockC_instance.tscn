@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/rocks/RockC_mesh.res" id="1_xccuq"]
+
+[node name="RockC_instance" type="MeshInstance3D" unique_id=926138173]
+mesh = ExtResource("1_xccuq")

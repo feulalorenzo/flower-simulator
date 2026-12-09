@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://da0yxsjtnfymt"]
+
+[ext_resource type="PackedScene" uid="uid://cr1skvasugmol" path="res://assets/source/QS1565-W02-1-1_2.gltf" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://dlxm7ldqm541q" path="res://scripts/camera_3d.gd" id="2_g2els"]
+[ext_resource type="Script" path="res://scripts/flower_sway.gd" id="3_sway"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4nx64"]
+radius = 0.1
+height = 0.9399414
+
+[node name="Player" type="CharacterBody3D" unique_id=572087678]
+
+[node name="QS1565-W02-1-1_2" parent="." unique_id=817293933 instance=ExtResource("1_3vyb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72265893, 0)
+script = ExtResource("3_sway")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=1716346430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39170313, 0)
+spring_length = 2.0
+script = ExtResource("2_g2els")
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1643845353]
+current = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=598485013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4705398, 0)
+shape = SubResource("CapsuleShape3D_4nx64")
