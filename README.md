@@ -21,12 +21,41 @@ That's it. You just stay rooted in an alpine meadow and enjoy the view.
 - **Semi-realistic lighting**: AgX tonemapping, soft PSSM shadows, SSAO, aerial-perspective fog, light volumetric fog, glow and depth of field.
 - **Small details**: the flower gently sways in the wind and pollen particles drift through the air.
 
-## Requirements
+## Download and play
+
+Ready-to-play builds are available on the [Releases page](https://github.com/feulalorenzo/flower-simulator/releases/latest). You don't need Godot to play them.
+
+### Windows
+
+Requires Windows 10 or 11 (64-bit) and a GPU with DirectX 12 or Vulkan support.
+
+1. Download `FlowerSimulator-windows.zip`.
+2. Extract the whole zip into a folder (for example `C:\Games\FlowerSimulator`). Keep `FlowerSimulator.exe`, `FlowerSimulator.pck` and the `.dll` file together in the same folder.
+3. Double-click `FlowerSimulator.exe`.
+4. The app is not code-signed, so Windows SmartScreen may show "Windows protected your PC". Click **More info**, then **Run anyway**.
+
+### macOS
+
+Universal build (Intel and Apple Silicon). Requires macOS 11 Big Sur or later on Intel and macOS 13 Ventura or later on Apple Silicon.
+
+1. Download `FlowerSimulator-macos.zip` and double-click it to extract `flower-simulator.app`.
+2. Optionally, drag `flower-simulator.app` into your **Applications** folder.
+3. The first time, right-click (or Control-click) `flower-simulator.app` and choose **Open**, then confirm with **Open**. This is needed because the app is not notarized by Apple. After that you can open it normally.
+4. On recent macOS versions the **Open** option may not appear. In that case, try to open the app once, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to the message about `flower-simulator`.
+5. If macOS says the app "is damaged and can't be opened", remove the quarantine flag from Terminal and try again:
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/flower-simulator.app
+   ```
+   (Adjust the path if you didn't move the app to Applications.)
+
+## Running from source
+
+### Requirements
 
 - **Godot 4.7** (Forward+ renderer)
 - **Terrain3D 1.1** (already included in `addons/terrain_3d`)
 
-## Getting started
+### Getting started
 
 1. Clone the repository:
    ```bash
